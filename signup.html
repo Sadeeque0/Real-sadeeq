@@ -10,6 +10,6 @@ const email=document.getElementById('email').value.trim(),password=document.getE
 try{if(password!==confirm)throw new Error('Passwords do not match.');if(password.length<10)throw new Error('Password must be at least 10 characters.');if(await setupIsComplete())throw new Error('The Super Admin account has already been created.');
 const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:new URL('login.html',window.location.href).href}});if(error)throw error;
 if(data.session){showMessage(msg,'Super Admin account created successfully. Redirecting to your dashboard…',false);setTimeout(()=>location.replace('dashboard.html'),900);}
-else{showMessage(msg,'Registration received. Check your email to confirm the account, then log in. The one-time setup is now locked. If confirmation is not enabled, you can log in directly.',false);btn.disabled=true;btn.textContent='SETUP COMPLETE';}
+else{showMessage(msg,'Registration received. Check your email and confirm the account. The first account to confirm will become Super Admin. Setup is not locked until email confirmation succeeds.',false);btn.disabled=true;btn.textContent='SETUP COMPLETE';}
 }catch(err){showMessage(msg,err.message||'Could not create the Super Admin account.');btn.disabled=false;btn.textContent='CREATE SUPER ADMIN';}});
 </script></body></html>
