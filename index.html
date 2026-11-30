@@ -65,7 +65,14 @@
       <span><b>♙</b><i id="secure">Secure</i></span>
     </div>
   </main>
-  <script>
+  <script src="supabase-config.js"></script>
+  <script type="module">
+    import { supabase, setupIsComplete } from './auth.js';
+    const signupLink = document.getElementById('signup');
+    try { signupLink.hidden = await setupIsComplete(); } catch (error) { signupLink.hidden = true; }
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) document.getElementById('login').textContent = 'DASHBOARD';
+    document.getElementById('login').href = session ? 'dashboard.html' : 'login.html';
     const copy = {
       ENG:{heading:'Welcome to',intro:'Your intelligent platform for creating and managing powerful AI bots.',login:'LOGIN',signup:'SIGN UP',trusted:'Trusted',fast:'Fast',secure:'Secure'},
       HAU:{heading:'Barka da zuwa',intro:'Dandamalin basirar wucin-gadi don ƙirƙira da sarrafa ƙwararrun AI bots.',login:'SHIGA',signup:'BUƊE ASUSU',trusted:'Amintacce',fast:'Mai sauri',secure:'Tsararre'}
