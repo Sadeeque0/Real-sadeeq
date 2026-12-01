@@ -5,7 +5,7 @@
 <title>Chat — Sadeeque AI</title>
 <style>
 :root{color-scheme:dark;--bg:#080d20;--panel:#101831;--gold:#f3d99e;--gold2:#d7b574;--muted:#aeb8d4;--line:#d9c18a38;--green:#7de0b0;--bubble:#17223d;--text:#f6f2e8}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,"DM Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}body{min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#272848 0,transparent 46%),var(--bg);display:grid;place-items:center;padding:16px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,"DM Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}body{visibility:hidden;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#272848 0,transparent 46%),var(--bg);display:grid;place-items:center;padding:16px}body.bot-ready{visibility:visible}
 .chat-shell{width:min(100%,860px);height:min(900px,calc(100svh - 32px));min-height:440px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(155deg,#101a33f5,#0b1328f5);box-shadow:0 24px 80px #0008}
 .chat-header{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);background:#0d162de8}
 .bot-avatar{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border:1px solid #d7b57488;border-radius:16px;background:linear-gradient(145deg,#d7b57425,#d7b57408);color:var(--gold);font-size:21px;font-weight:800}
@@ -40,7 +40,7 @@ function setBusy(value){sending=value;$('messageInput').disabled=value;$('sendBu
 async function sendMessage(value){const message=value.trim();if(!message||sending)return;appendMessage(message,true);conversation.push({role:'user',content:message});if(conversation.length>12){const removeCount=Math.ceil((conversation.length-12)/2)*2;conversation.splice(0,removeCount);} $('messageInput').value='';setBusy(true);const pending=appendMessage('Thinking…');try{const response=await fetch(window.SADEEQUE_SUPABASE_URL+'/functions/v1/bot-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':window.SADEEQUE_SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({bot_id:code,messages:conversation})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'The assistant could not reply. Please try again.');if(typeof result.answer!=='string'||!result.answer.trim())throw new Error('The assistant returned an empty response.');pending.textContent=result.answer;conversation.push({role:'assistant',content:result.answer});if(conversation.length>12){const removeCount=Math.ceil((conversation.length-12)/2)*2;conversation.splice(0,removeCount);}}catch(error){conversation.pop();pending.textContent='Sorry, '+(error.message||'something went wrong.');}finally{setBusy(false);$('messageInput').focus();}}
 $('composer').addEventListener('submit',event=>{event.preventDefault();sendMessage($('messageInput').value);});
 $('messageInput').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('composer').requestSubmit();}});
-if(!code){$('onlineText').textContent='UNAVAILABLE';showState('Bot not found','This chat link is missing its Bot ID. Please check the bot link.');}
+if(!code){root.classList.remove('bot-ready');}
 else{
  try{
   const {data,error}=await client.rpc('get_public_bot_profile',{p_bot_code:code});
@@ -55,7 +55,8 @@ else{
   appendMessage(data.welcome_message||'Hello! How can I help you today?');
   $('footerNote').textContent='Powered by Sadeeque AI';
   $('messageInput').disabled=false;$('sendButton').disabled=false;
- }catch(error){$('onlineText').textContent='UNAVAILABLE';showState('This bot is unavailable',error.message||'The bot may be disabled or the link may be incorrect.');$('messageInput').disabled=true;$('sendButton').disabled=true;}
+  if(data.enabled===true&&data.bot_code===code){root.classList.add('bot-ready');}else{root.classList.remove('bot-ready');}
+ }catch(error){root.classList.remove('bot-ready');$('messageInput').disabled=true;$('sendButton').disabled=true;}
 }
 </script>
 </body></html>
