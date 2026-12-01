@@ -75,7 +75,8 @@ async function handleCardAction(event){
  if(action==='cancel'){card.querySelector('.menu').hidden=true;return;}
  const {data:bot,error:readError}=await supabase.from('bots').select('id,name,enabled,is_pinned').eq('id',id).single();
  if(readError){setStatus('Could not verify this bot before changing it. '+readError.message,'error');return;}
- if(action==='playground'){openPlayground(bot);return;}\n if(action==='settings'){openSettings(bot);return;}
+ if(action==='playground'){openPlayground(bot);return;}
+ if(action==='settings'){openSettings(bot);return;}
  if(action==='delete'){
   if(!confirm('Delete "'+bot.name+'"? This cannot be undone.'))return;
   button.disabled=true;const {error}=await supabase.from('bots').delete().eq('id',id);
