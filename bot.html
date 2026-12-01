@@ -88,14 +88,8 @@ async function refreshBotProfile(){
 if(!code){
  setBotUnavailable('A Bot ID is required to open this assistant.');
 }else{
- const profileChannel=client.channel('bot:'+code)
-  .on('broadcast',{event:'settings_changed'},event=>{
-   if(event?.payload?.bot_code===code)refreshBotProfile();
-  })
-  .subscribe(status=>{
-   if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Bot settings live updates are temporarily unavailable.');
-  });
- window.addEventListener('pagehide',()=>{client.removeChannel(profileChannel);},{once:true});
+ const profileRefreshTimer=window.setInterval(()=>refreshBotProfile(),10000);
+ window.addEventListener('pagehide',()=>{window.clearInterval(profileRefreshTimer);},{once:true});
  window.addEventListener('focus',()=>refreshBotProfile());
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBotProfile();});
  try{applyBotProfile(await fetchBotProfile(),true);}
