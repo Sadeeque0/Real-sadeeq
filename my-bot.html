@@ -76,7 +76,19 @@ try{
  const closeNav=()=>{document.body.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false');};
  toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open));});
  overlay.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closePlayground();closeSettings();}});
- document.getElementById('logout').addEventListener('click',async()=>{const b=document.getElementById('logout');b.disabled=true;setStatus('Signing out…');const {error}=await supabase.auth.signOut();if(error){b.disabled=false;setStatus('Could not sign out. Please try again.','error');return;}location.replace('login.html');});
+ document.getElementById('logout').addEventListener('click',async()=>{
+ const b=document.getElementById('logout');b.disabled=true;setStatus('Signing out from this device…');
+ try{
+  const {error}=await supabase.auth.signOut({scope:'local'});
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){location.replace(error?'login.html?logout=local&notice=server':'login.html?logout=local');return;}
+  throw error||new Error('Your session is still active.');
+ }catch(e){
+  let session=null;try{const result=await supabase.auth.getSession();session=result.data.session;}catch(_){}
+  if(!session){location.replace('login.html?logout=local&notice=server');return;}
+  b.disabled=false;setStatus('Logout failed; your session is still active. '+(e?.message||'Please try again.'),'error');
+ }
+});
  }
 }catch(error){setStatus('Connection problem: '+(error?.message||'Unable to load your account. Please refresh the page.'),'error');count.textContent='Could not load bots';}
 async function loadBots(){
