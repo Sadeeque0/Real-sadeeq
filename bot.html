@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d20">
+<title>Chat — Sadeeque AI</title>
+<style>
+:root{color-scheme:dark;--bg:#080d20;--panel:#101831;--gold:#f3d99e;--gold2:#d7b574;--muted:#aeb8d4;--line:#d9c18a38;--green:#7de0b0;--bubble:#17223d;--text:#f6f2e8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,"DM Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}body{min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#272848 0,transparent 46%),var(--bg);display:grid;place-items:center;padding:16px}
+.chat-shell{width:min(100%,860px);height:min(900px,calc(100svh - 32px));min-height:440px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(155deg,#101a33f5,#0b1328f5);box-shadow:0 24px 80px #0008}
+.chat-header{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);background:#0d162de8}
+.bot-avatar{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border:1px solid #d7b57488;border-radius:16px;background:linear-gradient(145deg,#d7b57425,#d7b57408);color:var(--gold);font-size:21px;font-weight:800}
+.bot-avatar img{width:100%;height:100%;object-fit:cover}.bot-heading{min-width:0;flex:1}.bot-name{margin:0;color:var(--gold);font-size:17px;font-weight:750;overflow-wrap:anywhere}.bot-description{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.online{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--green);font-size:11px;font-weight:750;letter-spacing:.7px}.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #7de0b088}
+.chat-body{flex:1;min-height:0;overflow:auto;padding:26px clamp(16px,4vw,34px);display:flex;flex-direction:column;gap:17px;scroll-behavior:smooth}
+.day-label{align-self:center;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:#8996b5;font-size:10px;letter-spacing:.6px}
+.message-row{display:flex;gap:10px;align-items:flex-end;max-width:min(86%,680px)}.message-row.user{align-self:flex-end;flex-direction:row-reverse}.mini-avatar{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:10px;background:#d7b57420;color:var(--gold);font-size:12px;font-weight:800}.message-content{min-width:0}.message-label{margin:0 0 5px 2px;color:#8d9aba;font-size:10px}.bubble{padding:12px 15px;border:1px solid var(--line);border-radius:16px 16px 16px 5px;background:var(--bubble);color:#f1f2f7;font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}.user .bubble{border-color:#d7b57455;border-radius:16px 16px 5px 16px;background:linear-gradient(145deg,#3b3428,#25243a);color:#fff6e5}
+.chat-footer{padding:15px 18px max(15px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0d162de8}.composer{display:flex;align-items:flex-end;gap:10px;padding:8px 9px 8px 15px;border:1px solid #b9a77b66;border-radius:17px;background:#080e20}.composer textarea{flex:1;min-width:0;max-height:130px;min-height:42px;resize:none;border:0;outline:0;background:transparent;color:#fff;padding:10px 0;font:14px inherit;line-height:1.5}.composer textarea::placeholder{color:#73809f}.send{width:43px;height:43px;flex:0 0 43px;border:1px solid #f2d797;border-radius:13px;background:linear-gradient(110deg,#d7b574,#f4e0aa);color:#151323;font-size:19px;font-weight:800;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.footer-note{margin:10px 2px 0;text-align:center;color:#7582a2;font-size:10px;letter-spacing:.2px}.state{width:min(100%,620px);margin:auto;padding:24px;text-align:center}.state-mark{width:56px;height:56px;margin:0 auto 15px;display:grid;place-items:center;border:1px solid var(--line);border-radius:18px;color:var(--gold);font-size:25px}.state h1{margin:0 0 8px;color:var(--gold);font-size:21px}.state p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+body.light{--bg:#f2f4f8;--panel:#fff;--gold:#8a6424;--gold2:#9b742f;--muted:#68738a;--line:#b8a16d55;--green:#21885c;--bubble:#fff;--text:#20283a;background:#f2f4f8;color:var(--text)}body.light .chat-shell{background:#fff;box-shadow:0 18px 60px #1a274022}body.light .chat-header,body.light .chat-footer{background:#f9fafc}body.light .composer{background:#fff}body.light .bubble{color:#263047}body.light .user .bubble{background:#f5ead2;color:#3b2b12}
+@media(max-width:600px){body{padding:0}.chat-shell{height:100svh;min-height:0;border:0;border-radius:0}.chat-header{padding:14px 15px}.bot-avatar{width:43px;height:43px;flex-basis:43px;border-radius:14px}.chat-body{padding:20px 13px}.message-row{max-width:92%}.chat-footer{padding:12px 12px max(12px,env(safe-area-inset-bottom))}.online{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="chat-shell" id="chatShell" aria-label="Bot chat">
+<header class="chat-header"><div class="bot-avatar" id="botAvatar" aria-hidden="true">A</div><div class="bot-heading"><h1 class="bot-name" id="botName">Sadeeque AI</h1><p class="bot-description" id="botDescription">Your assistant is getting ready…</p></div><div class="online"><span class="online-dot"></span><span id="onlineText">ONLINE</span></div></header>
+<section class="chat-body" id="chatBody" aria-live="polite"><div class="state"><div class="state-mark">✦</div><h1>Loading assistant</h1><p>Connecting securely…</p></div></section>
+<footer class="chat-footer"><form class="composer" id="composer"><textarea id="messageInput" rows="1" placeholder="Type your message…" aria-label="Your message" disabled></textarea><button class="send" id="sendButton" type="submit" aria-label="Send message" disabled>➤</button></form><p class="footer-note" id="footerNote">Powered by Sadeeque AI</p></footer>
+</main>
+<script src="supabase-config.js"></script>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const root=document.body, $=id=>document.getElementById(id);
+const client=createClient(window.SADEEQUE_SUPABASE_URL,window.SADEEQUE_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const code=new URLSearchParams(location.search).get('id');
+function showState(title,message){$('chatBody').innerHTML='';const box=document.createElement('div');box.className='state';const mark=document.createElement('div');mark.className='state-mark';mark.textContent='✦';const h=document.createElement('h1');h.textContent=title;const p=document.createElement('p');p.textContent=message;box.append(mark,h,p);$('chatBody').append(box);}
+function textMessage(value){const row=document.createElement('div');row.className='message-row';const avatar=document.createElement('div');avatar.className='mini-avatar';avatar.textContent=($('botName').textContent.trim()[0]||'A').toUpperCase();const content=document.createElement('div');content.className='message-content';const label=document.createElement('p');label.className='message-label';label.textContent=$('botName').textContent;const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=value;content.append(label,bubble);row.append(avatar,content);$('chatBody').replaceChildren(row);}
+if(!code){showState('Bot not found','This chat link is missing its Bot ID. Please check the iframe or bot link.');$('onlineText').textContent='UNAVAILABLE';}
+else{
+ try{
+  const {data,error}=await client.rpc('get_public_bot_profile',{p_bot_code:code});
+  if(error||!data)throw new Error(error?.message||'This bot is unavailable.');
+  $('botName').textContent=data.name||'Sadeeque AI';
+  $('botDescription').textContent=data.description||'Here to help you.';
+  $('onlineText').textContent='ONLINE';
+  if(data.logo_url){const img=document.createElement('img');img.src=data.logo_url;img.alt='';$('botAvatar').replaceChildren(img);}else $('botAvatar').textContent=(data.name||'A').trim()[0].toUpperCase();
+  if(data.background==='light')root.classList.add('light');
+  textMessage(data.welcome_message||'Hello! How can I help you today?');
+  showState('Your assistant is ready', 'The chat interface is loaded. The live AI response service will be connected in the next runtime step.');
+  $('messageInput').disabled=true;$('sendButton').disabled=true;
+ }catch(error){$('onlineText').textContent='UNAVAILABLE';showState('This bot is unavailable',error.message||'The bot may be disabled or the link may be incorrect.');}
+}
+$('composer').addEventListener('submit',event=>event.preventDefault());
+</script>
+</body></html>
