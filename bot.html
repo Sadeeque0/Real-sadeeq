@@ -57,7 +57,6 @@ async function fetchBotProfile(){
 }
 function setBotUnavailable(message){
  root.classList.add('bot-ready');
- root.classList.remove('bot-ready-active');
  $('messageInput').disabled=true;$('sendButton').disabled=true;
  showState('Assistant unavailable',message||'This bot is unavailable or disabled.');
 }
@@ -75,7 +74,7 @@ function applyBotProfile(data,initial=false){
  welcomeMessage=data.welcome_message||'Hello! How can I help you today?';
  $('footerNote').textContent='Powered by Sadeeque AI';
  $('messageInput').disabled=false;$('sendButton').disabled=false;
- if(initial){$('chatBody').replaceChildren();appendMessage(welcomeMessage);}
+ if(initial||$('chatBody').querySelector('.state')){$('chatBody').replaceChildren();appendMessage(welcomeMessage);}
  root.classList.add('bot-ready');
 }
 let profileRefreshInProgress=false;
@@ -89,19 +88,18 @@ async function refreshBotProfile(){
 if(!code){
  setBotUnavailable('A Bot ID is required to open this assistant.');
 }else{
- try{
-  applyBotProfile(await fetchBotProfile(),true);
-  const profileChannel=client.channel('bot:'+code)
-   .on('broadcast',{event:'settings_changed'},event=>{
-    if(event?.payload?.bot_code===code)refreshBotProfile();
-   })
-   .subscribe(status=>{
-    if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Bot settings live updates are temporarily unavailable.');
-   });
-  window.addEventListener('pagehide',()=>{client.removeChannel(profileChannel);},{once:true});
-  window.addEventListener('focus',()=>refreshBotProfile());
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBotProfile();});
- }catch(error){setBotUnavailable(error.message);}
+ const profileChannel=client.channel('bot:'+code)
+  .on('broadcast',{event:'settings_changed'},event=>{
+   if(event?.payload?.bot_code===code)refreshBotProfile();
+  })
+  .subscribe(status=>{
+   if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Bot settings live updates are temporarily unavailable.');
+  });
+ window.addEventListener('pagehide',()=>{client.removeChannel(profileChannel);},{once:true});
+ window.addEventListener('focus',()=>refreshBotProfile());
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBotProfile();});
+ try{applyBotProfile(await fetchBotProfile(),true);}
+ catch(error){setBotUnavailable(error.message);}
 }
 </script>
 </body></html>
