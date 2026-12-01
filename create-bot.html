@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d20">
+<title>Create Bot — Sadeeque AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d20;--gold:#f3d99e;--muted:#aeb8d4;--line:#d9c18a38;--green:#7de0b0;--red:#ffaaa5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;background:var(--bg);color:#f6f2e8}body{min-height:100svh;background:radial-gradient(ellipse at 70% 0%,#272848 0,transparent 42%),var(--bg)}button,a,input,textarea{font:inherit}.sidebar{position:fixed;inset:0 auto 0 0;width:278px;padding:25px 18px 20px;background:linear-gradient(180deg,#101831,#0a1125);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:7px 10px 28px;border-bottom:1px solid var(--line)}.brand-mark{width:42px;height:42px;border:1px solid #f0d79b;border-radius:13px;display:grid;place-items:center;color:var(--gold);font:700 25px "Cormorant Garamond",serif}.brand-name{font:700 27px "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}.nav-label{margin:27px 11px 12px;color:#7f8aa9;font-size:11px;font-weight:700;letter-spacing:1.7px}.nav{display:grid;gap:7px}.nav-item{width:100%;min-height:48px;display:flex;align-items:center;gap:13px;padding:0 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:#c4cbe0;text-align:left;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}.nav-item .ico{width:22px;text-align:center;font-size:18px;color:#d7c18f}.nav-item.active{color:#f7e5b7;background:linear-gradient(100deg,#d7b57420,#d7b57408);border-color:#d7b57455}.nav-item:disabled{opacity:.43;cursor:not-allowed}.sidebar-bottom{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.logout{color:#f0c7c5}.main{margin-left:278px;min-height:100svh;padding:28px clamp(20px,4vw,54px)}.topbar{display:flex;align-items:center;gap:14px;min-height:48px}.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#101831;color:var(--gold);font-size:21px}.eyebrow{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.page-title{margin:38px 0 8px;color:var(--gold);font:700 clamp(36px,5vw,50px) "Cormorant Garamond",serif}.subtitle{margin:0;color:var(--muted);font-size:15px;line-height:1.7}.form-card{max-width:760px;margin-top:30px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#141e39ee,#0d1429ee);box-shadow:0 18px 55px #0003}.form-heading{margin:0 0 7px;color:#f3e2bd;font-size:19px}.form-help{margin:0 0 25px;color:var(--muted);font-size:13px;line-height:1.7}.field{margin-top:20px}.field label{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#e9d9b5;font-size:13px;font-weight:600}.hint{color:#8f9ab8;font-size:11px;font-weight:400}.field input,.field textarea{display:block;width:100%;border:1px solid #b9a77b66;border-radius:13px;background:#080e20;color:#fff;padding:14px 15px;font:15px "DM Sans",sans-serif;outline:none}.field textarea{min-height:125px;resize:vertical;line-height:1.6}.field input:focus,.field textarea:focus{border-color:#f2d797;box-shadow:0 0 0 3px #f2d79720}.field input::placeholder,.field textarea::placeholder{color:#73809f}.field input[aria-invalid=true],.field textarea[aria-invalid=true]{border-color:var(--red)}.field-error{min-height:17px;margin-top:6px;color:var(--red);font-size:11px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:25px}.primary,.secondary{min-height:46px;padding:0 20px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}.primary{border:1px solid #f2d797;background:linear-gradient(110deg,#d7b574,#f4e0aa);color:#151323}.secondary{border:1px solid var(--line);background:#080f22;color:#e9d7ac;text-decoration:none;display:inline-flex;align-items:center}.primary:disabled{opacity:.6;cursor:wait}.status{min-height:20px;margin-top:16px;color:var(--muted);font-size:12px;line-height:1.6}.status.error{color:var(--red)}.status.success{color:var(--green)}.security-note{max-width:760px;margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:#080f22;color:#9eabc9;font-size:12px;line-height:1.7}.security-note strong{color:#e5d3a8}.overlay{display:none}
+@media(max-width:800px){.sidebar{width:min(290px,86vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:20px 0 60px #0007}body.nav-open .sidebar{transform:translateX(0)}.overlay{position:fixed;inset:0;background:#020615aa;z-index:15}body.nav-open .overlay{display:block}.main{margin-left:0;padding:18px 18px 35px}.menu-toggle{display:grid;place-items:center}.page-title{margin-top:34px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="sidebar" aria-label="Main sidebar"><div class="brand"><div class="brand-mark">A</div><div class="brand-name">Sadeeque AI</div></div><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="Workspace navigation">
+<a class="nav-item" href="dashboard.html"><span class="ico">⌂</span>Home</a>
+<a class="nav-item" href="my-bot.html"><span class="ico">▣</span>My Bot</a>
+<a class="nav-item active" href="create-bot.html" aria-current="page"><span class="ico">＋</span>Create Bot</a>
+<button class="nav-item" type="button" disabled title="Available in Level 7"><span class="ico">☷</span>Instructions</button>
+<button class="nav-item" type="button" disabled title="Available in Level 8"><span class="ico">◇</span>My Rules</button>
+<button class="nav-item" type="button" disabled title="Available in Level 9"><span class="ico">⌘</span>API Keys</button></nav><div class="sidebar-bottom"><button class="nav-item logout" id="logout" type="button"><span class="ico">⇥</span>Log Out</button></div></aside>
+<div class="overlay" id="overlay"></div>
+<main class="main"><header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><span class="eyebrow">Sadeeque AI workspace</span></header>
+<h1 class="page-title">Create Bot</h1><p class="subtitle">Give your new bot an identity. You can add its instructions and behavior in the next setup stages.</p>
+<section class="form-card"><h2 class="form-heading">Bot details</h2><p class="form-help">Start with a clear name and a short description. Your bot will be saved to your secure bot library.</p>
+<form id="createForm" novalidate>
+<div class="field"><label for="botName">Bot name <span class="hint" id="nameCount">0 / 60</span></label><input id="botName" name="name" type="text" maxlength="60" minlength="2" placeholder="e.g. Customer Support Assistant" autocomplete="off" required aria-describedby="nameError"><div class="field-error" id="nameError"></div></div>
+<div class="field"><label for="botDescription">Description <span class="hint">Optional · up to 300 characters</span></label><textarea id="botDescription" name="description" maxlength="300" placeholder="What will this bot help people with?" aria-describedby="descriptionCount"></textarea><div class="hint" id="descriptionCount" style="text-align:right">0 / 300</div></div>
+<div class="actions"><button class="primary" id="createButton" type="submit">Create Bot</button><a class="secondary" href="my-bot.html">Cancel</a></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</form></section>
+<div class="security-note"><strong>Secure by design.</strong> Only your authenticated Super Admin account can create bots. The bot is saved as a real Supabase record. Its instructions, AI provider connection and live responses are configured in later stages; creating this record alone does not activate an AI service.</div>
+</main>
+<script src="supabase-config.js"></script>
+<script type="module">
+import {supabase} from './auth.js';
+const form=document.getElementById('createForm'),nameInput=document.getElementById('botName'),descInput=document.getElementById('botDescription'),button=document.getElementById('createButton'),status=document.getElementById('status');
+const say=(message,type='')=>{status.textContent=message;status.className='status '+type;};
+const nameError=document.getElementById('nameError');
+nameInput.addEventListener('input',()=>{document.getElementById('nameCount').textContent=nameInput.value.length+' / 60';nameInput.setAttribute('aria-invalid','false');nameError.textContent='';});
+descInput.addEventListener('input',()=>{document.getElementById('descriptionCount').textContent=descInput.value.length+' / 300';});
+const {data:{session},error:sessionError}=await supabase.auth.getSession();
+if(sessionError||!session){location.replace('login.html');}
+else{
+ const {data:allowed,error:roleError}=await supabase.rpc('is_super_admin');
+ if(roleError||allowed!==true){button.disabled=true;say('Super Admin permission is required to create bots.','error');}
+ else{
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const name=nameInput.value.trim(),description=descInput.value.trim();
+   if(name.length<2||name.length>60){nameInput.setAttribute('aria-invalid','true');nameError.textContent='Enter a bot name between 2 and 60 characters.';nameInput.focus();return;}
+   button.disabled=true;button.textContent='SAVING…';say('Saving your bot securely to Supabase…');
+   const {data,error}=await supabase.from('bots').insert({created_by:session.user.id,name,description,enabled:true,is_pinned:false}).select('id,name').single();
+   if(error){button.disabled=false;button.textContent='Create Bot';say('The bot could not be saved. '+error.message,'error');return;}
+   form.reset();document.getElementById('nameCount').textContent='0 / 60';document.getElementById('descriptionCount').textContent='0 / 300';
+   say('“'+data.name+'” was created successfully. It is now saved in your bot library.','success');
+   button.textContent='Create Another Bot';button.disabled=false;
+   const link=document.createElement('a');link.className='secondary';link.href='my-bot.html';link.textContent='View My Bots';link.style.marginLeft='8px';button.parentElement.appendChild(link);
+  });
+ }
+}
+const toggle=document.getElementById('menuToggle'),overlay=document.getElementById('overlay');
+const closeNav=()=>{document.body.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false');};
+toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open));});
+overlay.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
+document.getElementById('logout').addEventListener('click',async()=>{const b=document.getElementById('logout');b.disabled=true;say('Signing out…');const {error}=await supabase.auth.signOut();if(error){b.disabled=false;say('Could not sign out. Please try again.','error');return;}location.replace('login.html');});
+</script></body></html>
