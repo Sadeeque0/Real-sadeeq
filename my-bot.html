@@ -34,13 +34,17 @@ import {supabase} from './auth.js';
 const grid=document.getElementById('botGrid'),empty=document.getElementById('empty'),count=document.getElementById('count'),statusEl=document.getElementById('status');
 const setStatus=(message,type='')=>{statusEl.textContent=message;statusEl.className='status '+type;};
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const {data:{session},error:sessionError}=await supabase.auth.getSession();
-if(sessionError||!session){location.replace('login.html');}
-else{
- const {data:allowed,error:roleError}=await supabase.rpc('is_super_admin');
+const withTimeout=(promise,label,ms=15000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out. Check your internet connection and try Refresh.')),ms))]);
+try{
+ setStatus('Checking your login session…');
+ const {data:{session},error:sessionError}=await withTimeout(supabase.auth.getSession(),'Login session check');
+ if(sessionError)throw sessionError;
+ if(!session){location.replace('login.html');}
+ else{
+  setStatus('Verifying Super Admin access…');
+  const {data:allowed,error:roleError}=await withTimeout(supabase.rpc('is_super_admin'),'Admin permission check');
  if(roleError||allowed!==true){setStatus('Super Admin permission is required to view bots.','error');document.getElementById('refresh').disabled=true;}
  else{
-  document.getElementById('account');
   await loadBots();
   document.getElementById('refresh').addEventListener('click',loadBots);
   grid.addEventListener('click',handleCardAction);
@@ -50,10 +54,11 @@ else{
  toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open));});
  overlay.addEventListener('click',closeNav);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closePlayground();closeSettings();}});
  document.getElementById('logout').addEventListener('click',async()=>{const b=document.getElementById('logout');b.disabled=true;setStatus('Signing out…');const {error}=await supabase.auth.signOut();if(error){b.disabled=false;setStatus('Could not sign out. Please try again.','error');return;}location.replace('login.html');});
-}
+ }
+}catch(error){setStatus('Connection problem: '+(error?.message||'Unable to load your account. Please refresh the page.'),'error');count.textContent='Could not load bots';}
 async function loadBots(){
  const refresh=document.getElementById('refresh');refresh.disabled=true;count.textContent='Loading bots…';setStatus('Loading records from Supabase…');
- const {data,error}=await supabase.from('bots').select('id,name,description,enabled,is_pinned,created_at,updated_at').order('is_pinned',{ascending:false}).order('created_at',{ascending:false});
+ let result;try{result=await withTimeout(supabase.from('bots').select('id,name,description,enabled,is_pinned,created_at,updated_at').order('is_pinned',{ascending:false}).order('created_at',{ascending:false}),'Loading bots');}catch(error){refresh.disabled=false;count.textContent='Bots unavailable';setStatus('Connection problem: '+error.message,'error');return;}const {data,error}=result;
  refresh.disabled=false;
  if(error){grid.innerHTML='';empty.hidden=true;count.textContent='Bots unavailable';setStatus('Could not load bots from Supabase. '+error.message,'error');return;}
  const bots=data||[];count.textContent=bots.length+' '+(bots.length===1?'BOT':'BOTS');grid.innerHTML='';
