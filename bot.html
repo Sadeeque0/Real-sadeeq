@@ -43,7 +43,7 @@ else{
   if(data.logo_url){const img=document.createElement('img');img.src=data.logo_url;img.alt='';$('botAvatar').replaceChildren(img);}else $('botAvatar').textContent=(data.name||'A').trim()[0].toUpperCase();
   if(data.background==='light')root.classList.add('light');
   textMessage(data.welcome_message||'Hello! How can I help you today?');
-  showState('Your assistant is ready', 'The chat interface is loaded. The live AI response service will be connected in the next runtime step.');
+  $('footerNote').textContent='Chat response service will be connected in the next runtime step.';
   $('messageInput').disabled=true;$('sendButton').disabled=true;
  }catch(error){$('onlineText').textContent='UNAVAILABLE';showState('This bot is unavailable',error.message||'The bot may be disabled or the link may be incorrect.');}
 }
