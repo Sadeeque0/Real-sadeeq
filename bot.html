@@ -45,24 +45,63 @@ async function sendMessage(value){const message=value.trim();if(!message||sendin
 $('composer').addEventListener('submit',event=>{event.preventDefault();sendMessage($('messageInput').value);});
 $('clearChat').addEventListener('click',()=>{if(sending)return;conversation.length=0;$('chatBody').replaceChildren();appendMessage(welcomeMessage);$('messageInput').value='';$('messageInput').focus();});
 $('messageInput').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('composer').requestSubmit();}});
-if(!code){root.classList.remove('bot-ready');}
-else{
+async function fetchBotProfile(){
+ const response=await fetch(window.SADEEQUE_SUPABASE_URL+'/functions/v1/bot-chat',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','apikey':window.SADEEQUE_SUPABASE_PUBLISHABLE_KEY},
+  body:JSON.stringify({action:'profile',bot_id:code})
+ });
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.profile)throw new Error(result.error||'Unable to load this bot.');
+ return result.profile;
+}
+function setBotUnavailable(message){
+ root.classList.add('bot-ready');
+ root.classList.remove('bot-ready-active');
+ $('messageInput').disabled=true;$('sendButton').disabled=true;
+ showState('Assistant unavailable',message||'This bot is unavailable or disabled.');
+}
+function applyBotProfile(data,initial=false){
+ if(!data||data.bot_code!==code||data.enabled!==true)throw new Error('This bot is unavailable or disabled.');
+ $('botName').textContent=data.name||'Sadeeque AI';
+ $('botDescription').textContent=data.description||'Here to help you.';
+ $('onlineText').textContent='ONLINE';
+ if(data.logo_url){
+  const img=document.createElement('img');img.src=data.logo_url;img.alt='';
+  $('botAvatar').replaceChildren(img);
+ }else $('botAvatar').textContent=(data.name||'A').trim()[0].toUpperCase();
+ root.dataset.background=['dark','light','midnight','purple','forest','rose','sand','premium','golden'].includes(data.background)?data.background:'dark';
+ root.dataset.theme=['modern','ocean','violet','emerald','rose','sunset','silver','premium','golden'].includes(data.ui_theme)?data.ui_theme:(data.ui_theme==='light'?'silver':'modern');
+ welcomeMessage=data.welcome_message||'Hello! How can I help you today?';
+ $('footerNote').textContent='Powered by Sadeeque AI';
+ $('messageInput').disabled=false;$('sendButton').disabled=false;
+ if(initial){$('chatBody').replaceChildren();appendMessage(welcomeMessage);}
+ root.classList.add('bot-ready');
+}
+let profileRefreshInProgress=false;
+async function refreshBotProfile(){
+ if(profileRefreshInProgress)return;
+ profileRefreshInProgress=true;
+ try{applyBotProfile(await fetchBotProfile(),false);}
+ catch(error){setBotUnavailable(error.message);}
+ finally{profileRefreshInProgress=false;}
+}
+if(!code){
+ setBotUnavailable('A Bot ID is required to open this assistant.');
+}else{
  try{
-  const {data,error}=await client.rpc('get_public_bot_profile',{p_bot_code:code});
-  if(error)throw new Error(error.message||'Unable to load bot profile.');
-  if(!data)throw new Error('This Bot ID does not exist or the bot is disabled.');
-  $('botName').textContent=data.name||'Sadeeque AI';
-  $('botDescription').textContent=data.description||'Here to help you.';
-  $('onlineText').textContent='ONLINE';
-  if(data.logo_url){const img=document.createElement('img');img.src=data.logo_url;img.alt='';$('botAvatar').replaceChildren(img);}else $('botAvatar').textContent=(data.name||'A').trim()[0].toUpperCase();
-  root.dataset.background=['dark','light','midnight','purple','forest','rose','sand','premium','golden'].includes(data.background)?data.background:'dark';root.dataset.theme=['modern','ocean','violet','emerald','rose','sunset','silver','premium','golden'].includes(data.ui_theme)?data.ui_theme:(data.ui_theme==='light'?'silver':'modern');
-  $('chatBody').replaceChildren();
-  welcomeMessage=data.welcome_message||'Hello! How can I help you today?';
-  appendMessage(welcomeMessage);
-  $('footerNote').textContent='Powered by Sadeeque AI';
-  $('messageInput').disabled=false;$('sendButton').disabled=false;
-  if(data.enabled===true&&data.bot_code===code){root.classList.add('bot-ready');}else{root.classList.remove('bot-ready');}
- }catch(error){root.classList.remove('bot-ready');$('messageInput').disabled=true;$('sendButton').disabled=true;}
+  applyBotProfile(await fetchBotProfile(),true);
+  const profileChannel=client.channel('bot:'+code)
+   .on('broadcast',{event:'settings_changed'},event=>{
+    if(event?.payload?.bot_code===code)refreshBotProfile();
+   })
+   .subscribe(status=>{
+    if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Bot settings live updates are temporarily unavailable.');
+   });
+  window.addEventListener('pagehide',()=>{client.removeChannel(profileChannel);},{once:true});
+  window.addEventListener('focus',()=>refreshBotProfile());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBotProfile();});
+ }catch(error){setBotUnavailable(error.message);}
 }
 </script>
 </body></html>
