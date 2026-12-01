@@ -1,116 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d20">
-<title>Sadeeque AI — Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d20">
+<title>Sadeeque AI — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080d20;--panel:#101831;--panel2:#0b1228;--gold:#f3d99e;--gold2:#c9a76d;--muted:#aeb8d4;--line:#d9c18a38}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;background:var(--bg);color:#f6f2e8}
-body{min-height:100svh;background:radial-gradient(ellipse at 70% 0%,#272848 0,transparent 42%),var(--bg)}
-button{font:inherit}
-.app{min-height:100svh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:278px;padding:25px 18px 20px;background:linear-gradient(180deg,#101831,#0a1125);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}
-.brand{display:flex;align-items:center;gap:12px;padding:7px 10px 28px;border-bottom:1px solid var(--line)}
-.brand-mark{width:42px;height:42px;border:1px solid #f0d79b;border-radius:13px;display:grid;place-items:center;color:var(--gold);font:700 25px "Cormorant Garamond",serif;box-shadow:0 0 18px #d9b76b25}
-.brand-name{font:700 27px "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
-.nav-label{margin:27px 11px 12px;color:#7f8aa9;font-size:11px;font-weight:700;letter-spacing:1.7px}
-.nav{display:grid;gap:7px}
-.nav-item{width:100%;min-height:48px;display:flex;align-items:center;gap:13px;padding:0 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:#c4cbe0;text-align:left;font-size:14px;font-weight:600}
-.nav-item .ico{width:22px;text-align:center;font-size:18px;color:#d7c18f}
-.nav-item.active{color:#f7e5b7;background:linear-gradient(100deg,#d7b57420,#d7b57408);border-color:#d7b57455}
-.nav-item:disabled{opacity:.43;cursor:not-allowed}
-.sidebar-bottom{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
-.logout{color:#f0c7c5}
-.logout .ico{color:#f0aaa5}
-.main{margin-left:278px;min-height:100svh;padding:28px clamp(20px,4vw,54px)}
-.topbar{display:flex;align-items:center;gap:14px;min-height:48px}
-.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#101831;color:var(--gold);font-size:21px}
-.eyebrow{color:#aeb8d4;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
-.page-title{margin:38px 0 8px;color:var(--gold);font:700 clamp(36px,5vw,50px) "Cormorant Garamond",serif}
-.subtitle{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
-.workspace-card{max-width:850px;margin-top:34px;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#111a34dd,#0d1429dd);box-shadow:0 18px 55px #0003}
-.workspace-card h2{margin:0 0 10px;color:#f3e2bd;font-size:18px}
-.workspace-card p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
-.overlay{display:none}
-.status{margin-top:18px;color:#aeb8d4;font-size:12px}
-@media(max-width:800px){
- .sidebar{width:min(290px,86vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:20px 0 60px #0007}
- body.nav-open .sidebar{transform:translateX(0)}
- .overlay{position:fixed;inset:0;background:#020615aa;z-index:15}
- body.nav-open .overlay{display:block}
- .main{margin-left:0;padding:18px 18px 35px}
- .menu-toggle{display:grid;place-items:center}
- .page-title{margin-top:34px}
-}
-@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#080d20;--panel:#101831;--gold:#f3d99e;--muted:#aeb8d4;--line:#d9c18a38;--green:#7de0b0;--red:#ffaaa5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;background:var(--bg);color:#f6f2e8}body{min-height:100svh;background:radial-gradient(ellipse at 70% 0%,#272848 0,transparent 42%),var(--bg)}button{font:inherit}.sidebar{position:fixed;inset:0 auto 0 0;width:278px;padding:25px 18px 20px;background:linear-gradient(180deg,#101831,#0a1125);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:7px 10px 28px;border-bottom:1px solid var(--line)}.brand-mark{width:42px;height:42px;border:1px solid #f0d79b;border-radius:13px;display:grid;place-items:center;color:var(--gold);font:700 25px "Cormorant Garamond",serif}.brand-name{font:700 27px "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}.nav-label{margin:27px 11px 12px;color:#7f8aa9;font-size:11px;font-weight:700;letter-spacing:1.7px}.nav{display:grid;gap:7px}.nav-item{width:100%;min-height:48px;display:flex;align-items:center;gap:13px;padding:0 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:#c4cbe0;text-align:left;font-size:14px;font-weight:600}.nav-item .ico{width:22px;text-align:center;font-size:18px;color:#d7c18f}.nav-item.active{color:#f7e5b7;background:linear-gradient(100deg,#d7b57420,#d7b57408);border-color:#d7b57455}.nav-item:disabled{opacity:.43;cursor:not-allowed}.sidebar-bottom{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.logout{color:#f0c7c5}.main{margin-left:278px;min-height:100svh;padding:28px clamp(20px,4vw,54px)}.topbar{display:flex;align-items:center;gap:14px;min-height:48px}.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#101831;color:var(--gold);font-size:21px}.eyebrow{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.welcome{margin:38px 0 8px;color:var(--gold);font:700 clamp(36px,5vw,50px) "Cormorant Garamond",serif}.subtitle{margin:0;color:var(--muted);font-size:15px;line-height:1.7}.section-label{margin:34px 0 14px;color:#d8c69e;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.power-card{max-width:900px;padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#141e39ee,#0d1429ee);box-shadow:0 18px 55px #0003}.power-head{display:flex;align-items:center;justify-content:space-between;gap:20px}.power-title{margin:0 0 7px;color:#f3e2bd;font-size:19px}.power-desc{margin:0;color:var(--muted);font-size:13px;line-height:1.7;max-width:600px}.switch-wrap{display:flex;align-items:center;gap:12px;flex-shrink:0}.power-state{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--green)}.switch{width:64px;height:36px;border:1px solid #64708d;border-radius:30px;background:#26314b;padding:4px;cursor:pointer;transition:.2s}.switch:before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#dce3f5;transition:.2s}.switch[aria-checked="true"]{background:#176d53;border-color:#54c69b}.switch[aria-checked="true"]:before{transform:translateX(27px);background:white}.switch:disabled{opacity:.55;cursor:wait}.notice{margin-top:18px;padding:13px 15px;border-radius:12px;background:#080f22;border:1px solid var(--line);color:#aeb8d4;font-size:12px;line-height:1.65}.status{min-height:18px;margin-top:12px;color:var(--muted);font-size:12px}.status.error{color:var(--red)}.status.success{color:var(--green)}.account{margin-top:22px;color:#8995b4;font-size:12px;overflow-wrap:anywhere}.overlay{display:none}
+@media(max-width:800px){.sidebar{width:min(290px,86vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:20px 0 60px #0007}body.nav-open .sidebar{transform:translateX(0)}.overlay{position:fixed;inset:0;background:#020615aa;z-index:15}body.nav-open .overlay{display:block}.main{margin-left:0;padding:18px 18px 35px}.menu-toggle{display:grid;place-items:center}.welcome{margin-top:34px}.power-head{align-items:flex-start;flex-direction:column}.switch-wrap{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar" aria-label="Main sidebar">
-  <div class="brand"><div class="brand-mark" aria-hidden="true">A</div><div class="brand-name">Sadeeque AI</div></div>
-  <div class="nav-label">WORKSPACE</div>
-  <nav class="nav" aria-label="Workspace navigation">
-    <button class="nav-item active" type="button" aria-current="page"><span class="ico" aria-hidden="true">⌂</span><span>Home</span></button>
-    <button class="nav-item" type="button" disabled aria-disabled="true" title="Available in Level 5"><span class="ico" aria-hidden="true">▣</span><span>My Bot</span></button>
-    <button class="nav-item" type="button" disabled aria-disabled="true" title="Available in Level 6"><span class="ico" aria-hidden="true">＋</span><span>Create Bot</span></button>
-    <button class="nav-item" type="button" disabled aria-disabled="true" title="Available in Level 7"><span class="ico" aria-hidden="true">☷</span><span>Instructions</span></button>
-    <button class="nav-item" type="button" disabled aria-disabled="true" title="Available in Level 8"><span class="ico" aria-hidden="true">◇</span><span>My Rules</span></button>
-    <button class="nav-item" type="button" disabled aria-disabled="true" title="Available in Level 9"><span class="ico" aria-hidden="true">⌘</span><span>API Keys</span></button>
-  </nav>
-  <div class="sidebar-bottom">
-    <button class="nav-item logout" id="logout" type="button"><span class="ico" aria-hidden="true">⇥</span><span>Log Out</span></button>
-  </div>
-</aside>
-<div class="overlay" id="overlay" aria-hidden="true"></div>
-<main class="main">
-  <header class="topbar">
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <span class="eyebrow">Your workspace</span>
-  </header>
-  <h1 class="page-title">Home</h1>
-  <p class="subtitle">Welcome to your Sadeeque AI workspace.</p>
-  <section class="workspace-card" aria-labelledby="workspaceHeading">
-    <h2 id="workspaceHeading">Workspace navigation is ready</h2>
-    <p>The sidebar is connected to this signed-in workspace. Features will become available as their project levels are completed. Your account and data remain protected by Supabase authentication.</p>
-    <p class="status" id="status" role="status" aria-live="polite"></p>
-  </section>
-</main>
-</div>
-<script src="supabase-config.js"></script>
+<aside class="sidebar" aria-label="Main sidebar"><div class="brand"><div class="brand-mark">A</div><div class="brand-name">Sadeeque AI</div></div><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="Workspace navigation">
+<button class="nav-item active" type="button" aria-current="page"><span class="ico">⌂</span>Home</button>
+<button class="nav-item" type="button" disabled title="Available in Level 5"><span class="ico">▣</span>My Bot</button>
+<button class="nav-item" type="button" disabled title="Available in Level 6"><span class="ico">＋</span>Create Bot</button>
+<button class="nav-item" type="button" disabled title="Available in Level 7"><span class="ico">☷</span>Instructions</button>
+<button class="nav-item" type="button" disabled title="Available in Level 8"><span class="ico">◇</span>My Rules</button>
+<button class="nav-item" type="button" disabled title="Available in Level 9"><span class="ico">⌘</span>API Keys</button></nav><div class="sidebar-bottom"><button class="nav-item logout" id="logout" type="button"><span class="ico">⇥</span>Log Out</button></div></aside>
+<div class="overlay" id="overlay"></div><main class="main"><header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><span class="eyebrow">Sadeeque AI workspace</span></header>
+<h1 class="welcome">Welcome back</h1><p class="subtitle">Your AI workspace overview and platform controls.</p>
+<h2 class="section-label">Platform control</h2><section class="power-card" aria-labelledby="powerTitle"><div class="power-head"><div><h2 class="power-title" id="powerTitle">Master Power</h2><p class="power-desc">Turn the platform-wide bot permission on or off. This master setting does not change each bot’s individual enabled state.</p></div><div class="switch-wrap"><span class="power-state" id="powerState">LOADING</span><button class="switch" id="masterSwitch" type="button" role="switch" aria-checked="false" aria-label="Master power" disabled></button></div></div><div class="notice">When OFF, bot execution must be blocked by the backend master-power check. Individual bot settings are preserved. When ON again, each bot returns to its own saved enabled/disabled setting.</div><p class="status" id="status" role="status" aria-live="polite">Loading secure platform settings…</p><p class="account" id="account"></p></section></main>
 <script type="module">
 import { supabase } from './auth.js';
-const { data: { session }, error } = await supabase.auth.getSession();
-if (error || !session) {
-  location.replace('login.html');
-} else {
-  const toggle = document.getElementById('menuToggle');
-  const overlay = document.getElementById('overlay');
-  const closeMenu = () => { document.body.classList.remove('nav-open'); toggle.setAttribute('aria-expanded','false'); };
-  toggle.addEventListener('click', () => {
-    const open = document.body.classList.toggle('nav-open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-  overlay.addEventListener('click', closeMenu);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-  document.getElementById('logout').addEventListener('click', async () => {
-    const button = document.getElementById('logout');
-    const status = document.getElementById('status');
-    button.disabled = true;
-    status.textContent = 'Signing out…';
-    const { error: signOutError } = await supabase.auth.signOut();
-    if (signOutError) {
-      button.disabled = false;
-      status.textContent = 'Could not sign out. Please try again.';
-      return;
-    }
-    location.replace('login.html');
-  });
+const statusEl=document.getElementById('status'), powerBtn=document.getElementById('masterSwitch'), powerState=document.getElementById('powerState');
+const setStatus=(message,type='')=>{statusEl.textContent=message;statusEl.className='status '+type;};
+const {data:{session},error:sessionError}=await supabase.auth.getSession();
+if(sessionError||!session){location.replace('login.html');}
+else{
+ document.getElementById('account').textContent='Signed in as '+(session.user.email||'authenticated user');
+ const {data:allowed,error:roleError}=await supabase.rpc('is_super_admin');
+ if(roleError||allowed!==true){setStatus('Super Admin permission is required to manage platform power.','error');powerState.textContent='RESTRICTED';}
+ else{
+  const {data:enabled,error}=await supabase.rpc('get_master_power');
+  if(error){setStatus('Could not load master power from the secure database.','error');powerState.textContent='UNAVAILABLE';}
+  else{renderPower(enabled);setStatus('Platform control loaded from Supabase.','success');}
+ }
+ function renderPower(enabled){powerBtn.setAttribute('aria-checked',String(enabled));powerState.textContent=enabled?'ON':'OFF';powerState.style.color=enabled?'var(--green)':'var(--red)';powerBtn.disabled=false;}
+ powerBtn.addEventListener('click',async()=>{const previous=powerBtn.getAttribute('aria-checked')==='true';powerBtn.disabled=true;powerState.textContent='SAVING';setStatus('Saving platform control…');const {data,error}=await supabase.rpc('set_master_power',{p_enabled:!previous});if(error){renderPower(previous);setStatus('Could not save the setting. '+error.message,'error');}else{renderPower(data===true);setStatus('Master power setting saved securely.','success');}});
+ const toggle=document.getElementById('menuToggle'),overlay=document.getElementById('overlay');
+ const close=()=>{document.body.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false');};
+ toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open));});
+ overlay.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ document.getElementById('logout').addEventListener('click',async()=>{const b=document.getElementById('logout');b.disabled=true;setStatus('Signing out…');const {error}=await supabase.auth.signOut();if(error){b.disabled=false;setStatus('Could not sign out. Please try again.','error');return;}location.replace('login.html');});
 }
-</script>
-</body>
-</html>
+</script></body></html>
