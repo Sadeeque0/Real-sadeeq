@@ -21,6 +21,7 @@
 <div class="overlay" id="overlay"></div><main class="main"><header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><span class="eyebrow">Sadeeque AI workspace</span></header>
 <h1 class="welcome">Welcome back</h1><p class="subtitle">Your AI workspace overview and platform controls.</p>
 <h2 class="section-label">Platform control</h2><section class="power-card" aria-labelledby="powerTitle"><div class="power-head"><div><h2 class="power-title" id="powerTitle">Master Power</h2><p class="power-desc">Turn the platform-wide bot permission on or off. This master setting does not change each bot’s individual enabled state.</p></div><div class="switch-wrap"><span class="power-state" id="powerState">LOADING</span><button class="switch" id="masterSwitch" type="button" role="switch" aria-checked="false" aria-label="Master power" disabled></button></div></div><div class="notice">When OFF, bot execution must be blocked by the backend master-power check. Individual bot settings are preserved. When ON again, each bot returns to its own saved enabled/disabled setting.</div><p class="status" id="status" role="status" aria-live="polite">Loading secure platform settings…</p><p class="account" id="account"></p></section></main>
+<script src="supabase-config.js"></script>
 <script type="module">
 import { supabase } from './auth.js';
 const statusEl=document.getElementById('status'), powerBtn=document.getElementById('masterSwitch'), powerState=document.getElementById('powerState');
