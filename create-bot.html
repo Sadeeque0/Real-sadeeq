@@ -36,6 +36,7 @@ import {supabase} from './auth.js';
 const form=document.getElementById('createForm'),nameInput=document.getElementById('botName'),descInput=document.getElementById('botDescription'),button=document.getElementById('createButton'),status=document.getElementById('status');
 const say=(message,type='')=>{status.textContent=message;status.className='status '+type;};
 const nameError=document.getElementById('nameError');
+let viewBotsLink=null;
 nameInput.addEventListener('input',()=>{document.getElementById('nameCount').textContent=nameInput.value.length+' / 60';nameInput.setAttribute('aria-invalid','false');nameError.textContent='';});
 descInput.addEventListener('input',()=>{document.getElementById('descriptionCount').textContent=descInput.value.length+' / 300';});
 const {data:{session},error:sessionError}=await supabase.auth.getSession();
@@ -54,7 +55,7 @@ else{
    form.reset();document.getElementById('nameCount').textContent='0 / 60';document.getElementById('descriptionCount').textContent='0 / 300';
    say('“'+data.name+'” was created successfully. It is now saved in your bot library.','success');
    button.textContent='Create Another Bot';button.disabled=false;
-   const link=document.createElement('a');link.className='secondary';link.href='my-bot.html';link.textContent='View My Bots';link.style.marginLeft='8px';button.parentElement.appendChild(link);
+   if(!viewBotsLink){viewBotsLink=document.createElement('a');viewBotsLink.className='secondary';viewBotsLink.href='my-bot.html';viewBotsLink.textContent='View My Bots';viewBotsLink.style.marginLeft='8px';button.parentElement.appendChild(viewBotsLink);}
   });
  }
 }
