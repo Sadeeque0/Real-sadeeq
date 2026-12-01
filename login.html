@@ -3,7 +3,17 @@
 </style></head><body><main class="panel"><h1 class="brand">Sadeeque AI</h1><p class="sub" id="subtitle">Welcome back. Sign in to continue.</p><form id="form"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button id="submit" type="submit">LOGIN</button></form><div class="message" id="message" role="status" hidden></div><a class="back" href="index.html">← Back to home</a></main><script src="supabase-config.js"></script><script type="module">
 import {supabase,showMessage} from './auth.js';
 const form=document.getElementById('form'),btn=document.getElementById('submit'),msg=document.getElementById('message');
-const {data:{session}}=await supabase.auth.getSession();if(session)location.replace('dashboard.html');
+const {data:{session}}=await supabase.auth.getSession();
+if(session)location.replace('dashboard.html');
+else{
+ const params=new URLSearchParams(location.search);
+ if(params.get('logout')==='local'){
+  msg.hidden=false;
+  const warning=params.get('notice')==='server';
+  msg.dataset.state=warning?'error':'success';
+  msg.textContent=warning?'You are signed out on this device, but the server could not confirm remote token revocation.':'You have successfully signed out from this device.';
+ }
+}
 form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='PLEASE WAIT…';msg.hidden=true;
 try{const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(!data.user)throw new Error('Unable to verify this account.');location.replace('dashboard.html');}
 catch(err){showMessage(msg,err.message||'Login failed. Please try again.');btn.disabled=false;btn.textContent='LOGIN';}});
