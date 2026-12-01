@@ -83,7 +83,19 @@ $('loadTest').addEventListener('click',async()=>{const p=provider.value,k=key.va
 models.addEventListener('change',async()=>{selectedModel=models.value;modelReady=false;$('save').disabled=true;if(!selectedModel){$('modelInfo').textContent='Status: Choose a model to view its information.';return;}const m=loadedModels.find(x=>x.id===selectedModel);const fmt=n=>n==null?'Not supplied':Number(n).toLocaleString()+' tokens';$('modelInfo').textContent='Model: '+(m?.name||selectedModel)+' · ID: '+selectedModel+' · Input limit: '+fmt(m?.input_tokens)+' · Output limit: '+fmt(m?.output_tokens)+(m?.pricing?' · Pricing: '+(m.pricing.prompt||'?')+' / '+(m.pricing.completion||'?')+' per token':'')+' · Checking model access…';say('testStatus','Testing selected model with your API key…');try{const result=await call('test_model',{provider:verifiedProvider,api_key:verifiedKey,model:selectedModel});modelReady=result.verified===true;$('modelInfo').textContent='Model: '+(m?.name||selectedModel)+' · ID: '+selectedModel+' · Input limit: '+fmt(m?.input_tokens)+' · Output limit: '+fmt(m?.output_tokens)+(m?.pricing?' · Pricing: '+(m.pricing.prompt||'?')+' / '+(m.pricing.completion||'?')+' per token':'')+' · Live test: PASSED';say('testStatus','This model accepted a live test request with your API key.','success');$('save').disabled=!modelReady;}catch(e){$('modelInfo').textContent='Model: '+(m?.name||selectedModel)+' · ID: '+selectedModel+' · Live test: FAILED';say('testStatus','This model or API key has a problem: '+e.message,'error');}});
 $('save').addEventListener('click',async()=>{if(!verifiedKey||verifiedProvider!==provider.value||!selectedModel||!modelReady){say('saveStatus','Test the selected provider and choose a model first.','error');return;}if(!display.value.trim()){say('saveStatus','Enter a name for this provider configuration.','error');return;}$('save').disabled=true;say('saveStatus','Checking for duplicate keys and saving securely…');try{await call('save',{provider:verifiedProvider,api_key:verifiedKey,display_name:display.value.trim(),model:selectedModel});key.value='';verifiedKey='';await loadSaved();$('modelInfo').textContent+=' · Saved successfully';say('saveStatus','Provider configuration saved securely.','success');}catch(e){say('saveStatus',e.message,'error');$('save').disabled=false;}});
 
-$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.replace('login.html')});
+$('logout').addEventListener('click',async()=>{
+ const b=$('logout');b.disabled=true;say('Signing out from this device…');
+ try{
+  const {error}=await supabase.auth.signOut({scope:'local'});
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){location.replace(error?'login.html?logout=local&notice=server':'login.html?logout=local');return;}
+  throw error||new Error('Your session is still active.');
+ }catch(e){
+  let session=null;try{const result=await supabase.auth.getSession();session=result.data.session;}catch(_){}
+  if(!session){location.replace('login.html?logout=local&notice=server');return;}
+  b.disabled=false;say('Logout failed; your session is still active. '+(e?.message||'Please try again.'),'error');
+ }
+});
 </script><script>(()=>{const toggle=document.getElementById('menuToggle'),overlay=document.getElementById('overlay');if(!toggle||!overlay)return;const close=()=>{document.body.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')};toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open))});overlay.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();</script></body></html>+Number(value).toFixed(4);
      const lines=[
       'Total usage: '+money(stats.usage),
