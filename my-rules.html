@@ -40,10 +40,10 @@ else{
  if(roleError||allowed!==true){say('Super Admin permission is required to manage Global Rules.','error');editor.disabled=true;}
  else{
   const {data,error}=await supabase.from('global_rules').select('content,updated_at').eq('singleton',true).single();
-  if(error){say('Could not load Global Instructions from Supabase. '+error.message,'error');editor.disabled=true;}
+  if(error){say('Could not load Global Rules from Supabase. '+error.message,'error');editor.disabled=true;}
   else{
-   editor.value=data.content||'';document.getElementById('charCount').textContent=editor.value.length+' / 30000';updated.textContent=formatDate(data.updated_at);save.disabled=false;window.__instructionsReady=true;say('Global Instructions loaded securely from Supabase.','success');
-   save.addEventListener('click',async()=>{save.disabled=true;save.textContent='Saving…';say('Saving Global Instructions…');const {data:saved,error:saveError}=await supabase.from('global_instructions').update({content:editor.value}).eq('singleton',true).select('content,updated_at').single();save.textContent='Save Global Instructions';save.disabled=false;if(saveError){say('Could not save Global Instructions. '+saveError.message,'error');return;}updated.textContent=formatDate(saved.updated_at);say('Global Instructions saved successfully.','success');});
+   editor.value=data.content||'';document.getElementById('charCount').textContent=editor.value.length+' / 30000';updated.textContent=formatDate(data.updated_at);save.disabled=false;window.__instructionsReady=true;say('Global Rules loaded securely from Supabase.','success');
+   save.addEventListener('click',async()=>{save.disabled=true;save.textContent='Saving…';say('Saving Global Rules…');const {data:saved,error:saveError}=await supabase.from('global_instructions').update({content:editor.value}).eq('singleton',true).select('content,updated_at').single();save.textContent='Save Global Rules';save.disabled=false;if(saveError){say('Could not save Global Rules. '+saveError.message,'error');return;}updated.textContent=formatDate(saved.updated_at);say('Global Rules saved successfully.','success');});
   }
  }
 }
