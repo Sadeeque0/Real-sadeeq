@@ -47,6 +47,7 @@ else{
  const b=document.getElementById('logout');b.disabled=true;setStatus('Signing out from this device…');
  try{
   const {error}=await supabase.auth.signOut({scope:'local'});
+window.addEventListener('pageshow',async()=>{try{const {data:{session}}=await supabase.auth.getSession();if(!session)location.replace('login.html');}catch(_){}});
   const {data:{session}}=await supabase.auth.getSession();
   if(!session){location.replace(error?'login.html?logout=local&notice=server':'login.html?logout=local');return;}
   throw error||new Error('Your session is still active.');
