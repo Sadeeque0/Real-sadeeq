@@ -147,7 +147,7 @@ function openSettings(bot){
  field('settingsBackground').value=editingBotConfig.background||'dark';field('settingsTheme').value=editingBotConfig.ui_theme||'modern';
  field('settingsChatLimit').value=editingBotConfig.chat_limit??100;field('settingsWhatsApp').value=editingBotConfig.whatsapp_number||'';field('settingsEmail').value=editingBotConfig.official_email||'';
  field('readonlyBotId').value=bot.bot_code;field('readonlySecretId').value=bot.secret_id;
- field('readonlyIframe').value='<iframe src="https://sadeeque0.github.io/Real-sadeeq/bot.html?id='+bot.bot_code+'&v=premium-golden-20261201" title="Sadeeque AI Bot" width="100%" height="600" frameborder="0"></iframe>';
+ field('readonlyIframe').value='<iframe src="https://sadeeque0.github.io/Real-sadeeq/bot.html?id='+bot.bot_code+'" title="Sadeeque AI Bot" width="100%" height="600" frameborder="0"></iframe>';
  field('readonlyCreateDate').value=bot.created_at?new Date(bot.created_at).toLocaleString():'Unavailable';
  field('readonlyApiStatus').value=editingBotConfig.api_status||'Not configured';field('readonlyCurrentStatus').value=bot.enabled?'Enabled':'Disabled';
  settingsStatus.textContent='';settingsStatus.className='status';settingsModal.classList.add('open');field('settingsName').focus();
@@ -169,7 +169,7 @@ settingsForm.addEventListener('submit',async e=>{
 });
 grid.addEventListener('click',event=>{if(event.target.closest('button,a'))return;const card=event.target.closest('.bot-card');if(!card)return;const botId=card.dataset.id;supabase.from('bots').select('id,bot_code,secret_id,name,description,enabled,is_pinned,config,created_at').eq('id',botId).single().then(({data,error})=>{if(error){setStatus('Could not open bot settings. '+error.message,'error');return;}openSettings(data);});});
 const modal=document.getElementById('playgroundModal'),playgroundFrame=document.getElementById('playgroundFrame');
-function openPlayground(bot){document.getElementById('playgroundTitle').textContent='Playground — '+bot.name;document.getElementById('playgroundDescription').textContent='This preview uses the exact same bot interface as the external iframe.';playgroundFrame.src='bot.html?id='+encodeURIComponent(bot.bot_code||'')+'&v=premium-golden-20261201';modal.classList.add('open');document.getElementById('closePlayground').focus();}
+function openPlayground(bot){document.getElementById('playgroundTitle').textContent='Playground — '+bot.name;document.getElementById('playgroundDescription').textContent='This preview uses the exact same bot interface as the external iframe.';playgroundFrame.src='bot.html?id='+encodeURIComponent(bot.bot_code||'');modal.classList.add('open');document.getElementById('closePlayground').focus();}
 function closePlayground(){modal.classList.remove('open');playgroundFrame.src='about:blank';}
 document.getElementById('closePlayground').addEventListener('click',closePlayground);document.getElementById('donePlayground').addEventListener('click',closePlayground);
 modal.addEventListener('click',e=>{if(e.target===modal)closePlayground();});
