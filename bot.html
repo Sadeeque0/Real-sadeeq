@@ -52,7 +52,7 @@ else{
   $('botDescription').textContent=data.description||'Here to help you.';
   $('onlineText').textContent='ONLINE';
   if(data.logo_url){const img=document.createElement('img');img.src=data.logo_url;img.alt='';$('botAvatar').replaceChildren(img);}else $('botAvatar').textContent=(data.name||'A').trim()[0].toUpperCase();
-  root.dataset.background=['dark','light','midnight','purple','forest','rose','sand'].includes(data.background)?data.background:'dark';root.dataset.theme=['modern','ocean','violet','emerald','rose','sunset','silver'].includes(data.ui_theme)?data.ui_theme:(data.ui_theme==='light'?'silver':'modern');
+  root.dataset.background=['dark','light','midnight','purple','forest','rose','sand','premium','golden'].includes(data.background)?data.background:'dark';root.dataset.theme=['modern','ocean','violet','emerald','rose','sunset','silver','premium','golden'].includes(data.ui_theme)?data.ui_theme:(data.ui_theme==='light'?'silver':'modern');
   $('chatBody').replaceChildren();
   welcomeMessage=data.welcome_message||'Hello! How can I help you today?';
   appendMessage(welcomeMessage);
