@@ -27,27 +27,34 @@ body.light{--bg:#f2f4f8;--panel:#fff;--gold:#8a6424;--gold2:#9b742f;--muted:#687
 <script src="supabase-config.js"></script>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
-const root=document.body, $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
+const root=document.body;
 const client=createClient(window.SADEEQUE_SUPABASE_URL,window.SADEEQUE_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const code=new URLSearchParams(location.search).get('id');
-function showState(title,message){$('chatBody').innerHTML='';const box=document.createElement('div');box.className='state';const mark=document.createElement('div');mark.className='state-mark';mark.textContent='✦';const h=document.createElement('h1');h.textContent=title;const p=document.createElement('p');p.textContent=message;box.append(mark,h,p);$('chatBody').append(box);}
 const conversation=[];
-function appendMessage(value,isUser=false){const row=document.createElement('div');row.className='message-row'+(isUser?' user':'');const avatar=document.createElement('div');avatar.className='mini-avatar';avatar.textContent=isUser?'You':(($('botName').textContent.trim()[0]||'A').toUpperCase());const content=document.createElement('div');content.className='message-content';const label=document.createElement('p');label.className='message-label';label.textContent=isUser?'You':$('botName').textContent;const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=value;content.append(label,bubble);row.append(avatar,content);$('chatBody').append(row);$('chatBody').scrollTop=$('chatBody').scrollHeight;}
-if(!code){showState('Bot not found','This chat link is missing its Bot ID. Please check the iframe or bot link.');$('onlineText').textContent='UNAVAILABLE';}
+let sending=false;
+function showState(title,message){$('chatBody').replaceChildren();const box=document.createElement('div');box.className='state';const mark=document.createElement('div');mark.className='state-mark';mark.textContent='✦';const h=document.createElement('h1');h.textContent=title;const p=document.createElement('p');p.textContent=message;box.append(mark,h,p);$('chatBody').append(box);}
+function appendMessage(value,isUser=false){const row=document.createElement('div');row.className='message-row'+(isUser?' user':'');const avatar=document.createElement('div');avatar.className='mini-avatar';avatar.textContent=isUser?'You':(($('botName').textContent.trim()[0]||'A').toUpperCase());const content=document.createElement('div');content.className='message-content';const label=document.createElement('p');label.className='message-label';label.textContent=isUser?'You':$('botName').textContent;const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=value;content.append(label,bubble);row.append(avatar,content);$('chatBody').append(row);$('chatBody').scrollTop=$('chatBody').scrollHeight;return bubble;}
+function setBusy(value){sending=value;$('messageInput').disabled=value;$('sendButton').disabled=value;$('sendButton').textContent=value?'…':'➤';}
+async function sendMessage(value){const message=value.trim();if(!message||sending)return;appendMessage(message,true);conversation.push({role:'user',content:message});$('messageInput').value='';setBusy(true);const pending=appendMessage('Thinking…');try{const response=await fetch(window.SADEEQUE_SUPABASE_URL+'/functions/v1/bot-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':window.SADEEQUE_SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({bot_id:code,messages:conversation})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'The assistant could not reply. Please try again.');if(typeof result.answer!=='string'||!result.answer.trim())throw new Error('The assistant returned an empty response.');pending.textContent=result.answer;conversation.push({role:'assistant',content:result.answer});if(conversation.length>12)conversation.splice(0,2);}catch(error){pending.textContent='Sorry, '+(error.message||'something went wrong.');}finally{setBusy(false);$('messageInput').focus();}}
+$('composer').addEventListener('submit',event=>{event.preventDefault();sendMessage($('messageInput').value);});
+$('messageInput').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('composer').requestSubmit();}});
+if(!code){$('onlineText').textContent='UNAVAILABLE';showState('Bot not found','This chat link is missing its Bot ID. Please check the bot link.');}
 else{
  try{
   const {data,error}=await client.rpc('get_public_bot_profile',{p_bot_code:code});
-  if(error||!data)throw new Error(error?.message||'This bot is unavailable.');
+  if(error)throw new Error(error.message||'Unable to load bot profile.');
+  if(!data)throw new Error('This Bot ID does not exist or the bot is disabled.');
   $('botName').textContent=data.name||'Sadeeque AI';
   $('botDescription').textContent=data.description||'Here to help you.';
   $('onlineText').textContent='ONLINE';
   if(data.logo_url){const img=document.createElement('img');img.src=data.logo_url;img.alt='';$('botAvatar').replaceChildren(img);}else $('botAvatar').textContent=(data.name||'A').trim()[0].toUpperCase();
-  if(data.background==='light')root.classList.add('light');
-  textMessage(data.welcome_message||'Hello! How can I help you today?');
-  $('footerNote').textContent='Chat response service will be connected in the next runtime step.';
-  $('messageInput').disabled=true;$('sendButton').disabled=true;
- }catch(error){$('onlineText').textContent='UNAVAILABLE';showState('This bot is unavailable',error.message||'The bot may be disabled or the link may be incorrect.');}
+  if(data.background==='light'||data.ui_theme==='light')root.classList.add('light');
+  $('chatBody').replaceChildren();
+  appendMessage(data.welcome_message||'Hello! How can I help you today?');
+  $('footerNote').textContent='Powered by Sadeeque AI';
+  $('messageInput').disabled=false;$('sendButton').disabled=false;
+ }catch(error){$('onlineText').textContent='UNAVAILABLE';showState('This bot is unavailable',error.message||'The bot may be disabled or the link may be incorrect.');$('messageInput').disabled=true;$('sendButton').disabled=true;}
 }
-$('composer').addEventListener('submit',event=>event.preventDefault());
 </script>
 </body></html>
