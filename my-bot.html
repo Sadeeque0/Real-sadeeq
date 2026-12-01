@@ -154,7 +154,7 @@ settingsForm.addEventListener('submit',async e=>{
  if(error){settingsStatus.textContent='Could not save settings. '+error.message;settingsStatus.className='status error';return;}
  closeSettings();await loadBots();setStatus('Bot settings saved successfully.','success');
 });
-grid.addEventListener('click',event=>{if(event.target.closest('button,a'))return;const card=event.target.closest('.bot-card');if(!card)return;const botId=card.dataset.id;supabase.from('bots').select('id,name,description,enabled,is_pinned,config,created_at').eq('id',botId).single().then(({data,error})=>{if(error){setStatus('Could not open bot settings. '+error.message,'error');return;}openSettings(data);});});
+grid.addEventListener('click',event=>{if(event.target.closest('button,a'))return;const card=event.target.closest('.bot-card');if(!card)return;const botId=card.dataset.id;supabase.from('bots').select('id,bot_code,secret_id,name,description,enabled,is_pinned,config,created_at').eq('id',botId).single().then(({data,error})=>{if(error){setStatus('Could not open bot settings. '+error.message,'error');return;}openSettings(data);});});
 const modal=document.getElementById('playgroundModal'),playgroundFrame=document.getElementById('playgroundFrame');
 function openPlayground(bot){document.getElementById('playgroundTitle').textContent='Playground — '+bot.name;document.getElementById('playgroundDescription').textContent='This preview uses the exact same bot interface as the external iframe.';playgroundFrame.src='bot.html?id='+encodeURIComponent(bot.bot_code||'');modal.classList.add('open');document.getElementById('closePlayground').focus();}
 function closePlayground(){modal.classList.remove('open');playgroundFrame.src='about:blank';}
