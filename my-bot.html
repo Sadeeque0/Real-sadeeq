@@ -14,14 +14,14 @@
 <aside class="sidebar" aria-label="Main sidebar"><div class="brand"><div class="brand-mark">A</div><div class="brand-name">Sadeeque AI</div></div><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="Workspace navigation">
 <a class="nav-item" href="dashboard.html"><span class="ico">⌂</span>Home</a>
 <a class="nav-item active" href="my-bot.html" aria-current="page"><span class="ico">▣</span>My Bot</a>
-<button class="nav-item" type="button" disabled title="Available in Level 6"><span class="ico">＋</span>Create Bot</button>
+<a class="nav-item" href="create-bot.html" style="text-decoration:none"><span class="ico">＋</span>Create Bot</a>
 <button class="nav-item" type="button" disabled title="Available in Level 7"><span class="ico">☷</span>Instructions</button>
 <button class="nav-item" type="button" disabled title="Available in Level 8"><span class="ico">◇</span>My Rules</button>
 <button class="nav-item" type="button" disabled title="Available in Level 9"><span class="ico">⌘</span>API Keys</button></nav><div class="sidebar-bottom"><button class="nav-item logout" id="logout" type="button"><span class="ico">⇥</span>Log Out</button></div></aside>
 <div class="overlay" id="overlay"></div>
 <main class="main"><header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><span class="eyebrow">Sadeeque AI workspace</span></header>
 <h1 class="page-title">My Bot</h1><p class="subtitle">Manage your created bots, their availability and pinned items.</p>
-<div class="toolbar"><span class="count" id="count">Loading bots…</span><button class="refresh" id="refresh" type="button">↻ Refresh</button></div>
+<div class="toolbar"><span class="count" id="count">Loading bots…</span><div style="display:flex;gap:9px;flex-wrap:wrap"><a class="refresh" href="create-bot.html" style="text-decoration:none">＋ Create Bot</a><button class="refresh" id="refresh" type="button">↻ Refresh</button></div></div>
 <div class="status" id="status" role="status" aria-live="polite">Connecting to your secure bot library…</div>
 <section class="grid" id="botGrid" aria-live="polite"></section>
 <section class="empty" id="empty" hidden><div class="empty-icon">▣</div><h2>No bots created yet</h2><p>When you create a bot in Create Bot, it will appear here automatically. This page only displays records saved in your Supabase database.</p></section>
