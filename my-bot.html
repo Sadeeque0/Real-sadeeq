@@ -42,7 +42,7 @@
 </div>
 <h3 class="settings-section-title">Uneditable Settings</h3><div class="settings-fields readonly-fields">
 <label>Bot ID<input id="readonlyBotId" readonly></label>
-<label>Bot Secret ID<input id="readonlySecretId" readonly value="Not generated yet"></label>
+<label>Bot Secret ID<input id="readonlySecretId" readonly></label>
 <label>Bot Iframe<textarea id="readonlyIframe" readonly></textarea></label>
 <label>Create Date<input id="readonlyCreateDate" readonly></label>
 <label>API Status<input id="readonlyApiStatus" readonly value="Not configured"></label>
@@ -80,7 +80,7 @@ try{
 }catch(error){setStatus('Connection problem: '+(error?.message||'Unable to load your account. Please refresh the page.'),'error');count.textContent='Could not load bots';}
 async function loadBots(){
  const refresh=document.getElementById('refresh');refresh.disabled=true;count.textContent='Loading bots…';setStatus('Loading records from Supabase…');
- let result;try{result=await withTimeout(supabase.from('bots').select('id,name,description,enabled,is_pinned,created_at,updated_at').order('is_pinned',{ascending:false}).order('created_at',{ascending:false}),'Loading bots');}catch(error){refresh.disabled=false;count.textContent='Bots unavailable';setStatus('Connection problem: '+error.message,'error');return;}const {data,error}=result;
+ let result;try{result=await withTimeout(supabase.from('bots').select('id,bot_code,secret_id,name,description,enabled,is_pinned,created_at,updated_at').order('is_pinned',{ascending:false}).order('created_at',{ascending:false}),'Loading bots');}catch(error){refresh.disabled=false;count.textContent='Bots unavailable';setStatus('Connection problem: '+error.message,'error');return;}const {data,error}=result;
  refresh.disabled=false;
  if(error){grid.innerHTML='';empty.hidden=true;count.textContent='Bots unavailable';setStatus('Could not load bots from Supabase. '+error.message,'error');return;}
  const bots=data||[];count.textContent=bots.length+' '+(bots.length===1?'BOT':'BOTS');grid.innerHTML='';
@@ -95,7 +95,7 @@ async function handleCardAction(event){
  const id=card.dataset.id,action=button.dataset.action;
  if(action==='menu'){const menu=card.querySelector('.menu');menu.hidden=!menu.hidden;button.setAttribute('aria-expanded',String(!menu.hidden));return;}
  if(action==='cancel'){card.querySelector('.menu').hidden=true;return;}
- const {data:bot,error:readError}=await supabase.from('bots').select('id,name,description,enabled,is_pinned,config,created_at').eq('id',id).single();
+ const {data:bot,error:readError}=await supabase.from('bots').select('id,bot_code,secret_id,name,description,enabled,is_pinned,config,created_at').eq('id',id).single();
  if(readError){setStatus('Could not verify this bot before changing it. '+readError.message,'error');return;}
  if(action==='playground'){openPlayground(bot);return;}
  if(action==='settings'){openSettings(bot);return;}
@@ -120,8 +120,8 @@ function openSettings(bot){
  field('settingsWelcome').value=editingBotConfig.welcome_message||'Hello! Welcome. How can I help you today?';field('settingsPriceList').value=editingBotConfig.price_list||'';
  field('settingsBackground').value=editingBotConfig.background||'dark';field('settingsTheme').value=editingBotConfig.ui_theme||'modern';
  field('settingsChatLimit').value=editingBotConfig.chat_limit??100;field('settingsWhatsApp').value=editingBotConfig.whatsapp_number||'';field('settingsEmail').value=editingBotConfig.official_email||'';
- field('readonlyBotId').value=bot.id;field('readonlySecretId').value=editingBotConfig.secret_id||'Not generated yet';
- field('readonlyIframe').value='<iframe src="https://sadeeque0.github.io/Real-sadeeq/bot.html?id='+bot.id+'" title="'+(bot.name||'AI Bot')+'" width="100%" height="600" frameborder="0"></iframe>';
+ field('readonlyBotId').value=bot.bot_code;field('readonlySecretId').value=bot.secret_id;
+ field('readonlyIframe').value='<iframe src="https://sadeeque0.github.io/Real-sadeeq/bot.html?id='+bot.bot_code+'" title="Sadeeque AI Bot" width="100%" height="600" frameborder="0"></iframe>';
  field('readonlyCreateDate').value=bot.created_at?new Date(bot.created_at).toLocaleString():'Unavailable';
  field('readonlyApiStatus').value=editingBotConfig.api_status||'Not configured';field('readonlyCurrentStatus').value=bot.enabled?'Enabled':'Disabled';
  settingsStatus.textContent='';settingsStatus.className='status';settingsModal.classList.add('open');field('settingsName').focus();
