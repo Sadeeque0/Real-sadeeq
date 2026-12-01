@@ -12,7 +12,7 @@
 <div class="row-actions"><button class="btn secondary" id="loadTest">Load / Test</button></div><div class="status" id="testStatus" role="status" aria-live="polite"></div>
 <div class="section"><h2>Models</h2><p class="help" id="modelsHelp">Load the provider to retrieve real models.</p><div class="field"><label for="models">Choose Model</label><select id="models" disabled><option value="">Load models first</option></select></div></div>
 <div class="section"><h2>Model Information</h2><div class="saved" id="modelInfo">Status: Not verified</div></div>
-<div class="section"><h2>Usage Statistics</h2><div class="saved" id="usageInfo">Status: No saved configuration</div></div>
+<div class="section"><h2>Usage Statistics</h2><div class="saved" id="usageInfo">Use “Refresh Usage” on a saved provider card below to retrieve live provider usage. Gemini usage opens the official AI Studio dashboard because its API does not expose per-key usage statistics.</div></div>
 <div class="row-actions"><button class="btn primary" id="save" disabled>Save Provider</button></div><div class="status" id="saveStatus" role="status" aria-live="polite"></div>
 </section>
 <section class="saved-card" id="savedCard" aria-live="polite"><h2>✓ Saved Provider Connections</h2><div class="provider-list" id="savedCards"><div class="empty-providers">No provider has been saved yet.</div></div></section><p class="note">Your provider key is sent only over HTTPS to the protected Supabase function and stored encrypted with Supabase Vault. It is never written to this website's files or returned to the browser after saving.</p></main>
@@ -51,7 +51,47 @@ function renderSaved(configs=[]){
   const status=document.createElement('p');status.innerHTML='<strong>Connection:</strong> ';
   const state=document.createElement('span');state.className='provider-state '+(config.enabled===false?'disabled':'enabled');state.textContent=config.enabled===false?'DISABLED':'ENABLED';status.append(state);
   const verification=document.createElement('p');verification.innerHTML='<strong>Verification:</strong> ';verification.append(document.createTextNode(config.verified?'Verified':'Saved'));
-  const actions=document.createElement('div');actions.className='provider-actions';
+  const usage=document.createElement('div');usage.className='saved';usage.style.marginTop='12px';usage.textContent='Usage: Not refreshed';
+  const usageBtn=document.createElement('button');usageBtn.className='btn secondary';usageBtn.textContent='Refresh Usage';usageBtn.addEventListener('click',async()=>{
+   usageBtn.disabled=true;usage.textContent='Retrieving live usage from provider…';
+   try{
+    const stats=await call('usage',{config_id:config.id});
+    usage.replaceChildren();
+    if(stats.supported===false){
+     usage.append(document.createTextNode(stats.message+' '));
+     const link=document.createElement('a');link.href=stats.dashboard_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open AI Studio Usage';link.style.color='#f3d99e';usage.append(link);
+    }else{
+     const money=value=>value==null?'Not supplied':'
+  if(!config.is_primary){const primaryBtn=document.createElement('button');primaryBtn.className='btn secondary';primaryBtn.textContent='Set as PRIMARY';primaryBtn.addEventListener('click',async()=>{primaryBtn.disabled=true;try{await call('set_primary',{config_id:config.id});await loadSaved();say('saveStatus','Primary provider changed successfully.','success');}catch(e){say('saveStatus',e.message,'error');primaryBtn.disabled=false;}});actions.append(primaryBtn);}
+  const toggleBtn=document.createElement('button');toggleBtn.className='btn secondary';toggleBtn.textContent=config.enabled===false?'Enable':'Disable';toggleBtn.addEventListener('click',async()=>{toggleBtn.disabled=true;try{await call('set_enabled',{config_id:config.id,enabled:config.enabled===false});await loadSaved();say('saveStatus','Provider status updated.','success');}catch(e){say('saveStatus',e.message,'error');toggleBtn.disabled=false;}});actions.append(toggleBtn);
+  const removeBtn=document.createElement('button');removeBtn.className='btn secondary';removeBtn.textContent='Delete';removeBtn.addEventListener('click',async()=>{if(!confirm('Delete '+(config.display_name||providerName)+' and its saved API key?'))return;removeBtn.disabled=true;try{await call('remove',{config_id:config.id});await loadSaved();say('saveStatus','Provider connection deleted.','success');}catch(e){say('saveStatus',e.message,'error');removeBtn.disabled=false;}});actions.append(removeBtn);
+  card.append(heading,details,model,saved,lastUsed,status,verification,usage,actions);host.append(card);
+ });
+}
+const {data:{session},error:sessionError}=await supabase.auth.getSession();
+if(sessionError||!session)location.replace('login.html');
+else{const {data:allowed,error}=await supabase.rpc('is_super_admin');if(error||allowed!==true){say('testStatus','Super Admin permission is required.','error');$('loadTest').disabled=true;}else await loadSaved();}
+async function loadSaved(){try{const data=await call('status');renderSaved(data.configs||[]);}catch(e){say('testStatus',e.message,'error');}}
+$('loadTest').addEventListener('click',async()=>{const p=provider.value,k=key.value.trim();if(!p){say('testStatus','Select Google Gemini or OpenRouter first.','error');return;}if(!k){say('testStatus','Enter the API key first.','error');return;}$('loadTest').disabled=true;say('testStatus','Verifying API key and retrieving available models…');models.replaceChildren();try{const data=await call('test',{provider:p,api_key:k});loadedModels=data.models||[];verifiedProvider=p;verifiedKey=k;if(!loadedModels.length)throw new Error('Provider returned no usable models.');$('modelsHelp').textContent='Choose one model from '+(p==='gemini'?'Google Gemini':'OpenRouter')+'.';models.append(new Option('Select a model',''));loadedModels.forEach(m=>models.append(new Option(m.name||m.id,m.id)));models.disabled=false;selectedModel='';$('save').disabled=true;$('modelInfo').textContent='Status: API key verified · '+loadedModels.length+' models found';say('testStatus','Connection verified. Choose a model, then save.','success');}catch(e){say('testStatus',e.message,'error');$('save').disabled=true;}finally{$('loadTest').disabled=false;}});
+models.addEventListener('change',async()=>{selectedModel=models.value;modelReady=false;$('save').disabled=true;if(!selectedModel){$('modelInfo').textContent='Status: Choose a model to view its information.';return;}const m=loadedModels.find(x=>x.id===selectedModel);const fmt=n=>n==null?'Not supplied':Number(n).toLocaleString()+' tokens';$('modelInfo').textContent='Model: '+(m?.name||selectedModel)+' · ID: '+selectedModel+' · Input limit: '+fmt(m?.input_tokens)+' · Output limit: '+fmt(m?.output_tokens)+(m?.pricing?' · Pricing: '+(m.pricing.prompt||'?')+' / '+(m.pricing.completion||'?')+' per token':'')+' · Checking model access…';say('testStatus','Testing selected model with your API key…');try{const result=await call('test_model',{provider:verifiedProvider,api_key:verifiedKey,model:selectedModel});modelReady=result.verified===true;$('modelInfo').textContent='Model: '+(m?.name||selectedModel)+' · ID: '+selectedModel+' · Input limit: '+fmt(m?.input_tokens)+' · Output limit: '+fmt(m?.output_tokens)+(m?.pricing?' · Pricing: '+(m.pricing.prompt||'?')+' / '+(m.pricing.completion||'?')+' per token':'')+' · Live test: PASSED';say('testStatus','This model accepted a live test request with your API key.','success');$('save').disabled=!modelReady;}catch(e){$('modelInfo').textContent='Model: '+(m?.name||selectedModel)+' · ID: '+selectedModel+' · Live test: FAILED';say('testStatus','This model or API key has a problem: '+e.message,'error');}});
+$('save').addEventListener('click',async()=>{if(!verifiedKey||verifiedProvider!==provider.value||!selectedModel||!modelReady){say('saveStatus','Test the selected provider and choose a model first.','error');return;}if(!display.value.trim()){say('saveStatus','Enter a name for this provider configuration.','error');return;}$('save').disabled=true;say('saveStatus','Checking for duplicate keys and saving securely…');try{await call('save',{provider:verifiedProvider,api_key:verifiedKey,display_name:display.value.trim(),model:selectedModel});key.value='';verifiedKey='';await loadSaved();$('modelInfo').textContent+=' · Saved successfully';say('saveStatus','Provider configuration saved securely.','success');}catch(e){say('saveStatus',e.message,'error');$('save').disabled=false;}});
+
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.replace('login.html')});
+</script><script>(()=>{const toggle=document.getElementById('menuToggle'),overlay=document.getElementById('overlay');if(!toggle||!overlay)return;const close=()=>{document.body.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')};toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open))});overlay.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();</script></body></html>+Number(value).toFixed(4);
+     const lines=[
+      'Total usage: '+money(stats.usage),
+      'Today: '+money(stats.usage_daily),
+      'This week: '+money(stats.usage_weekly),
+      'This month: '+money(stats.usage_monthly),
+      'Limit remaining: '+(stats.limit_remaining==null?'Not supplied':money(stats.limit_remaining)),
+      'Spending limit: '+(stats.limit==null?'No limit supplied':money(stats.limit)),
+      'Limit reset: '+(stats.limit_reset||'Not supplied')
+     ];
+     usage.textContent=lines.join(' · ');
+    }
+   }catch(e){usage.textContent='Usage refresh failed: '+e.message;}
+   finally{usageBtn.disabled=false;}
+  });actions.append(usageBtn);
   if(!config.is_primary){const primaryBtn=document.createElement('button');primaryBtn.className='btn secondary';primaryBtn.textContent='Set as PRIMARY';primaryBtn.addEventListener('click',async()=>{primaryBtn.disabled=true;try{await call('set_primary',{config_id:config.id});await loadSaved();say('saveStatus','Primary provider changed successfully.','success');}catch(e){say('saveStatus',e.message,'error');primaryBtn.disabled=false;}});actions.append(primaryBtn);}
   const toggleBtn=document.createElement('button');toggleBtn.className='btn secondary';toggleBtn.textContent=config.enabled===false?'Enable':'Disable';toggleBtn.addEventListener('click',async()=>{toggleBtn.disabled=true;try{await call('set_enabled',{config_id:config.id,enabled:config.enabled===false});await loadSaved();say('saveStatus','Provider status updated.','success');}catch(e){say('saveStatus',e.message,'error');toggleBtn.disabled=false;}});actions.append(toggleBtn);
   const removeBtn=document.createElement('button');removeBtn.className='btn secondary';removeBtn.textContent='Delete';removeBtn.addEventListener('click',async()=>{if(!confirm('Delete '+(config.display_name||providerName)+' and its saved API key?'))return;removeBtn.disabled=true;try{await call('remove',{config_id:config.id});await loadSaved();say('saveStatus','Provider connection deleted.','success');}catch(e){say('saveStatus',e.message,'error');removeBtn.disabled=false;}});actions.append(removeBtn);
