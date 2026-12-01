@@ -21,6 +21,14 @@ import {supabase} from './auth.js';
 const $=id=>document.getElementById(id),provider=$('provider'),key=$('apiKey'),display=$('displayName'),models=$('models');
 let loadedModels=[],verifiedProvider='',verifiedKey='',selectedModel='',modelReady=false;
 const say=(id,msg,type='')=>{$(id).textContent=msg;$(id).className='status '+type;};
+function resetVerification(){
+ loadedModels=[];verifiedProvider='';verifiedKey='';selectedModel='';modelReady=false;
+ models.replaceChildren(new Option('Verify your API key first',''));models.disabled=true;
+ $('save').disabled=true;
+ $('modelInfo').textContent='Status: Verify your API key before choosing a model.';
+}
+key.addEventListener('input',resetVerification);
+provider.addEventListener('change',resetVerification);
 async function call(action,extra={}){const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error('Your session expired. Sign in again.');const response=await fetch(window.SADEEQUE_SUPABASE_URL+'/functions/v1/provider-router',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':window.SADEEQUE_SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,...extra})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Provider request failed');return data;}
 function formatCardDate(value){
  if(!value)return 'Not used yet';
