@@ -115,9 +115,9 @@ const settingsModal=document.getElementById('settingsModal'),settingsForm=docume
 const field=id=>document.getElementById(id);
 function openSettings(bot){
  editingBotId=bot.id;editingBotConfig=bot.config&&typeof bot.config==='object'?bot.config:{};
- field('settingsName').value=bot.name||'';field('settingsDescription').value=bot.description||'';
- field('settingsInstructions').value=editingBotConfig.instructions||'';field('settingsRules').value=editingBotConfig.rules||'';
- field('settingsWelcome').value=editingBotConfig.welcome_message||'';field('settingsPriceList').value=editingBotConfig.price_list||'';
+ field('settingsName').value=bot.name||'Customer Support Bot';field('settingsDescription').value=bot.description||'';
+ field('settingsInstructions').value=editingBotConfig.instructions||'You are a professional, friendly, and helpful assistant. Answer clearly and guide users to the right information.';field('settingsRules').value=editingBotConfig.rules||'Be polite and respectful. Do not provide false information. Follow the company policies and ask for clarification when needed.';
+ field('settingsWelcome').value=editingBotConfig.welcome_message||'Hello! Welcome. How can I help you today?';field('settingsPriceList').value=editingBotConfig.price_list||'';
  field('settingsBackground').value=editingBotConfig.background||'dark';field('settingsTheme').value=editingBotConfig.ui_theme||'modern';
  field('settingsChatLimit').value=editingBotConfig.chat_limit??100;field('settingsWhatsApp').value=editingBotConfig.whatsapp_number||'';field('settingsEmail').value=editingBotConfig.official_email||'';
  field('readonlyBotId').value=bot.id;field('readonlySecretId').value=editingBotConfig.secret_id||'Not generated yet';
