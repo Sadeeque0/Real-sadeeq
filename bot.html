@@ -151,7 +151,7 @@ async function refreshBotProfile(){
 if(!code||!/^sdq-[a-z0-9]{8}$/.test(code)){
  setBotUnavailable();
 }else{
- const profileRefreshTimer=window.setInterval(()=>refreshBotProfile(),10000);
+ const profileRefreshTimer=window.setInterval(()=>refreshBotProfile(),3000);
  window.addEventListener('pagehide',()=>{window.clearInterval(profileRefreshTimer);},{once:true});
  window.addEventListener('focus',()=>refreshBotProfile());
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshBotProfile();});
