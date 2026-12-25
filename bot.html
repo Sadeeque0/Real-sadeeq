@@ -82,9 +82,10 @@ async function fetchBotProfile(){
  return result.profile;
 }
 function setBotUnavailable(message){
- root.classList.add('bot-ready');
+ // Keep the chat document hidden unless the server verifies this exact Bot ID
+ // and returns an enabled profile. Never render a fallback bot interface.
  $('messageInput').disabled=true;$('sendButton').disabled=true;
- showState('Assistant unavailable',message||'This bot is unavailable or disabled.');
+ root.classList.remove('bot-ready');
 }
 
 const backgroundArtSvgs={
@@ -147,8 +148,8 @@ async function refreshBotProfile(){
  catch(error){setBotUnavailable(error.message);}
  finally{profileRefreshInProgress=false;}
 }
-if(!code){
- setBotUnavailable('A Bot ID is required to open this assistant.');
+if(!code||!/^sdq-[a-z0-9]{8}$/.test(code)){
+ setBotUnavailable();
 }else{
  const profileRefreshTimer=window.setInterval(()=>refreshBotProfile(),10000);
  window.addEventListener('pagehide',()=>{window.clearInterval(profileRefreshTimer);},{once:true});
